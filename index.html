@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্মৃতি ও স্বপ্নের পরিক্রমা | কাব্যিক উপস্থাপনা</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c2996b;
+            --bg-light: #fdfaf5;
+            --text-dark: #1e293b;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        .serif { font-family: 'Noto Serif Bengali', serif; }
+
+        /* Smooth Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section Styling */
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Letter Paper Effect */
+        .vintage-paper {
+            background: #fff;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.05), inset 0 0 100px rgba(194,153,107,0.05);
+            border: 1px solid #e5e7eb;
+            position: relative;
+        }
+
+        .vintage-paper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: var(--primary);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-light); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* Floating Nav Dots */
+        .dot-nav {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .dot {
+            width: 10px; height: 10px;
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.4);
+        }
+
+        /* Interactive Card */
+        .poem-card {
+            transition: all 0.5s ease;
+            border: 1px solid rgba(194,153,107,0.2);
+        }
+
+        .poem-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(194,153,107,0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Mobile Menu Overlay (Hidden initially) -->
+    <div class="md:hidden fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 to-amber-700 z-50"></div>
+
+    <!-- Floating Navigation -->
+    <div class="dot-nav hidden md:flex flex-col">
+        <div class="dot active" onclick="jump('home')"></div>
+        <div class="dot" onclick="jump('complaint')"></div>
+        <div class="dot" onclick="jump('verses')"></div>
+        <div class="dot" onclick="jump('roots')"></div>
+        <div class="dot" onclick="jump('philosophy')"></div>
+        <div class="dot" onclick="jump('conclusion')"></div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-gradient h-screen flex items-center justify-center text-center px-6">
+        <div class="max-w-4xl text-white">
+            <h1 class="serif text-5xl md:text-8xl font-bold mb-6 drop-shadow-2xl animate-fade-in">রংহীন দুনিয়াতে আলোর বিচ্ছুরণ</h1>
+            <p class="text-lg md:text-2xl font-light tracking-widest opacity-90 mb-12">শীতল আনিলের মৃদু তরঙ্গ, মন কিনারায় খুশির আমেজ</p>
+            <div class="flex justify-center gap-6">
+                <button onclick="jump('complaint')" class="px-8 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-full transition-all serif">পরিক্রমা শুরু করুন</button>
+            </div>
+            <div class="mt-20 animate-bounce opacity-50">
+                <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPLAINT SECTION (The Letter) -->
+    <section id="complaint" class="py-24 px-6 md:px-12 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="reveal vintage-paper p-8 md:p-20">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-1 bg-amber-600"></div>
+                    <h2 class="serif text-3xl font-bold text-amber-900">আপনার নামে আমার নালিশ</h2>
+                </div>
+                
+                <div class="serif text-xl md:text-2xl leading-relaxed text-gray-700 space-y-8 italic">
+                    <p>“লিখতে বসিয়া নালিশ করিবার অভিপ্রায় কী কারনে হইল তা জানিবার ইচ্ছে হইতেছে না? তবে মন দিয়ে শুনিবেন আমার কথা। দিবা-রাত্রি সারাক্ষণ আমার সমস্ত মন-প্রাণে বসন্তের মৃদু সমীরণ প্রবাহিত হওয়ার মতোন করিয়া যে আপনি মোর নয়নযুগলকে বশীভূত করে রাখিয়েছেন সে সমন্ধে কী আপনার বিন্দুমাত্র ধারনা রহিয়াছে?”</p>
+                    
+                    <p class="font-bold border-l-4 border-amber-600 pl-6 text-amber-800">“শুনুন, আমি ওতসব বুঝি না। এর একটা বিধি-বিধান চাই।”</p>
+                    
+                    <p>“আপনি আমারে আপনার ব্যক্তিত্ব দ্বারা কীভাবে আচ্ছন্ন করিয়া অনুভব করাইবেন যে আমাদের মধ্যে দূরত্ব নূন্যতম তা আপনার উপরেই ছাড়িয়া দিলাম। আমৃত্যু আপনার এবং শুধু আপনার নিকট হইতেই নিরন্তর ভালোবাসা গ্রহন করিব।”</p>
+                </div>
+
+                <div class="mt-16 text-right">
+                    <div class="serif text-2xl text-amber-900 font-bold">— ইতি, আপনার অনুগত</div>
+                    <div class="text-amber-600 tracking-widest mt-2 uppercase text-sm">A Digital Narrative</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POETRY GRID SECTION -->
+    <section id="verses" class="py-24 px-6 bg-stone-50 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="serif text-4xl md:text-5xl font-bold text-stone-800 mb-4">শব্দের নকশা</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="reveal poem-card p-8 bg-white rounded-2xl">
+                    <h3 class="serif text-2xl font-bold text-amber-800 mb-6">অপ্রাপ্তি</h3>
+                    <p class="text-gray-600 leading-loose text-lg">
+                        বেহুশ হয়ে পড়ে আছি<br>
+                        কল্পনার ভিড়ে<br>
+                        যাতনায় কাতর যাচ্ছে আজি<br>
+                        হৃদয় সমেত চিড়ে।
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal poem-card p-8 bg-white rounded-2xl lg:mt-12">
+                    <h3 class="serif text-2xl font-bold text-amber-800 mb-6">শঙ্কা ও ঠিকানা</h3>
+                    <p class="text-gray-600 leading-loose text-lg">
+                        সুখের ঠিকানা আজও সব আজানা<br>
+                        শঙ্কায় বাঁচি প্রতিদিন।<br>
+                        নিয়মের সাধনে ছিন্ন বাধনে<br>
+                        জমেছে কত বেহেসেবী ঋণ।
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="reveal poem-card p-8 bg-white rounded-2xl">
+                    <h3 class="serif text-2xl font-bold text-amber-800 mb-6">ক্ষীণ আলো</h3>
+                    <p class="text-gray-600 leading-loose text-lg">
+                        প্রেমহীন দুনিয়াতে ভালো আছি বেশ ভালো<br>
+                        যেমন সন্ধ্যার তারাদের ক্ষীণ আলো।<br>
+                        যাত্রাপথে বিলম্বিত সময়,<br>
+                        কালক্ষেপণে ব্যস্ত চিত্ত।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NATURE & ROOTS SECTION -->
+    <section id="roots" class="py-24 px-6 bg-white relative">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div class="reveal w-full lg:w-1/2">
+                <div class="relative group">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1200" class="rounded-3xl shadow-2xl transition-transform duration-700 group-hover:scale-105" alt="Soil">
+                    <div class="absolute inset-0 bg-amber-900/10 rounded-3xl group-hover:bg-transparent transition-all"></div>
+                </div>
+            </div>
+            <div class="reveal w-full lg:w-1/2 space-y-8">
+                <h2 class="serif text-4xl font-bold text-stone-800">মা-মাটির টানে</h2>
+                <p class="text-xl text-gray-700 leading-relaxed italic">
+                    “ধানের গন্ধে গা মেখে, মাটির রঙ্গে মিশে, রোদে পুড়ে কালো পিকেশ হওয়ার তীব্র বাসনা আমার। মা-মাটির টানে প্রচণ্ড আগ্রহী চিত্ত শুধু অপেক্ষায় মুক্তির সম্ভাবনায়।”
+                </p>
+                <div class="p-8 bg-amber-50 rounded-2xl border-l-8 border-amber-600">
+                    <p class="text-lg text-amber-900 font-medium leading-relaxed">
+                        “জগত সংসারে ব্যস্ত পথিক হয়ে ঘরে ফেরা যে বড়ই কঠিন বিষয়। স্রোতের বিপরীতে নৌকা বাইতে প্রয়োজন প্রচণ্ড সাহস— অসম্ভব আত্মশক্তি।”
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY SECTION -->
+    <section id="philosophy" class="py-24 px-6 bg-stone-900 text-stone-300">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal text-center mb-16">
+                <h2 class="serif text-4xl text-white mb-8">অতীত, বর্তমান ও পরিক্রমা</h2>
+                <p class="text-xl md:text-2xl font-light leading-relaxed max-w-3xl mx-auto">
+                    “ভবিষ্যতই মাঝে মাঝে অনিশ্চয়তার চাদরে নিজেকে জড়িয়ে প্রচণ্ড রহস্যময় করে রাখে আপন সত্ত্বাকে।”
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="reveal p-10 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-md">
+                    <p class="serif text-lg leading-loose">
+                        আসন্ন সুখের কল্পনায় ভাবনায় হৃদয় মোহিত হয় স্বপ্নিল দৃশ্যের আভায়। রুপালি ধারায় প্রবাহিত হয় প্রাণের লুকায়িত ইচ্ছা; স্নিগ্ধ ছোঁয়ার আশায়।
+                    </p>
+                </div>
+                <div class="reveal p-10 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-md">
+                    <p class="serif text-lg leading-loose text-amber-200">
+                        দিগন্তরেখার ঝলকিত নয়নে আলোর লুকোচুরি আর বিচিত্র সব কল্পনা মিশে তৈরি হয় বিস্তৃত ভালোবাসা পরিক্রমা।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CONCLUSION -->
+    <section id="conclusion" class="py-32 px-6 bg-[#fdfaf5] text-center overflow-hidden">
+        <div class="reveal max-w-3xl mx-auto space-y-12">
+            <h2 class="serif text-5xl md:text-7xl text-stone-800">প্রবাহমান তটিনী</h2>
+            <p class="text-xl md:text-2xl text-stone-600 leading-loose">
+                চেতনার স্রোত প্রবাহিত হয় বলেই মন-মনন গতিশীল। শুধু নিজেই প্রবাহিত হয় না বরং সাথে ধারন করে আরও অনেক মণিমুক্তা। একারণে প্রবাহমান তটিনী যেমন সমৃদ্ধ তেমনি গুণগত মানের আরেক প্রকৃষ্ট উদাহরণ এর চলনশীল।
+            </p>
+            <div class="pt-10 flex flex-col md:flex-row justify-center gap-6">
+                <button onclick="jump('home')" class="px-10 py-4 bg-stone-800 text-white rounded-full hover:bg-stone-950 transition-all serif">শুরুতে ফিরুন</button>
+            </div>
+        </div>
+
+        <footer class="mt-32 border-t border-stone-200 pt-16">
+            <div class="text-stone-400 text-sm tracking-widest uppercase mb-4">© ২০২৪ | শব্দের নকশা ও হৃদয়ের পরিক্রমা</div>
+            <div class="serif text-stone-500">আপনার গল্পের প্রতিটি শব্দ এখানে অমর</div>
+        </footer>
+    </section>
+
+    <script>
+        // Scroll Reveal Functionality
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth Jump Function
+        function jump(id) {
+            document.getElementById(id).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Dot Navigation Sync
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'complaint', 'verses', 'roots', 'philosophy', 'conclusion'];
+            const dots = document.querySelectorAll('.dot');
+            
+            sections.forEach((id, index) => {
+                const section = document.getElementById(id);
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 250 && rect.bottom >= 250) {
+                    dots.forEach(d => d.classList.remove('active'));
+                    dots[index].classList.add('active');
+                }
+            });
+        });
+
+        // Initialize animations on load
+        window.onload = () => {
+            document.querySelectorAll('.reveal').forEach((el, i) => {
+                if(el.getBoundingClientRect().top < window.innerHeight) {
+                    el.classList.add('active');
+                }
+            });
+        };
+    </script>
+</body>
+</html>
